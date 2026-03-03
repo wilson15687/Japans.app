@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>北九州旅記 🐻</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+        body { font-family: 'Quicksand', "Microsoft JhengHei", sans-serif; background-color: #FFF9E1; color: #5D4037; margin: 0; padding: 0; }
+        .rilakkuma-gradient { background: linear-gradient(180deg, #FBB03B 0%, #FFD100 100%); }
+        .card-shadow { box-shadow: 0 8px 20px rgba(251, 176, 59, 0.12); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { MapPin, Navigation, Briefcase, Plane, ShoppingBag, Info, AlertCircle } = lucide;
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('itinerary');
+
+            const tripData = [
+                {
+                    day: 1, date: "4/19", location: "博多抵達", weather: "18°C 晴",
+                    items: [
+                        { type: 'transport', time: '15:10', title: '長榮 BR102 起飛', desc: '桃園 TPE ➔ 福岡 FUK', tags: ['EVA AIR'], lat: 25.0797, lng: 121.2342 },
+                        { type: 'hotel', time: '20:00', title: '飯店 Check-in', desc: '博多站前飯店，放完行李去屋台', tags: ['代碼: 待填'], lat: 33.5897, lng: 130.4207 }
+                    ]
+                },
+                {
+                    day: 2, date: "4/20", location: "由布院", weather: "15°C 多雲",
+                    items: [
+                        { type: 'transport', time: '10:11', title: '由布院之森 3 號', desc: '博多站 5 號月台', tags: ['取票代碼: 待填'], lat: 33.5897, lng: 130.4207 },
+                        { type: 'spot', time: '下午', title: '金鱗湖 / 湯之坪', desc: '散步、甜點、拍鳥居', tags: ['必吃甜點'], lat: 33.2665, lng: 131.3615 }
+                    ]
+                },
+                {
+                    day: 3, date: "4/21", location: "糸島一日遊", weather: "17°C 晴",
+                    items: [
+                        { type: 'transport', time: '08:50', title: '糸島行程集合', desc: '博多站筑紫口 Oriental Hotel 前', tags: ['訂單: KLK-ITOS-0421'], lat: 33.5901, lng: 130.4220 },
+                        { type: 'spot', time: '整天', title: '櫻井二見浦 / 一蘭之森', desc: '海邊白色鳥居、網美咖啡廳', tags: ['IG熱點'], lat: 33.6393, lng: 130.2016 }
+                    ]
+                },
+                {
+                    day: 4, date: "4/22", location: "市區爆買", weather: "19°C 陰",
+                    items: [
+                        { type: 'spot', time: '11:00', title: 'LaLaport 福岡 / 鋼彈', desc: '1:1 鋼彈，爆買 BEAMS/UA', tags: ['1F寄物櫃'], lat: 33.5623, lng: 130.4442 },
+                        { type: 'spot', time: '下午', title: '天神商圈 / 岩田屋', desc: '潮牌最後衝刺', tags: ['免稅預留1hr'], lat: 33.5900, lng: 130.3995 }
+                    ]
+                },
+                {
+                    day: 5, date: "4/23", location: "太宰府 / 出境", weather: "16°C 晴",
+                    items: [
+                        { type: 'spot', time: '09:30', title: '太宰府天滿宮', desc: '梅枝餅、星巴克', tags: ['必買伴手禮'], lat: 33.5215, lng: 130.5349 },
+                        { type: 'transport', time: '16:50', title: '抵達福岡機場', desc: '最後採買，19:20 起飛', tags: ['BR101'], lat: 33.5859, lng: 130.4439 }
+                    ]
+                }
+            ];
+
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [activeTab]);
+
+            return (
+                <div className="min-h-screen pb-32">
+                    <header className="rilakkuma-gradient p-8 rounded-b-[50px] shadow-lg text-center">
+                        <h1 className="text-3xl font-bold text-[#5D4037]">北九州旅記 🐻</h1>
+                        <p className="text-xs text-[#5D4037]/60 mt-1 font-bold tracking-widest uppercase">Travel Guide</p>
+                    </header>
+
+                    <main className="p-6">
+                        {activeTab === 'itinerary' ? (
+                            <div className="space-y-8">
+                                {tripData.map((day) => (
+                                    <div key={day.day}>
+                                        <div className="flex justify-between items-center mb-4">
+                                            <h2 className="text-xl font-bold text-[#5D4037] flex items-center gap-2">
+                                                <span className="bg-[#5D4037] text-[#FFD100] rounded-lg px-2 py-0.5 text-xs italic font-bold">D{day.day}</span>
+                                                {day.location}
+                                            </h2>
+                                            <span className="text-[10px] text-[#5D4037]/50 font-bold">{day.date} ● {day.weather}</span>
+                                        </div>
+                                        {day.items.map((item, i) => (
+                                            <div key={i} className="bg-white rounded-[30px] p-6 mb-4 card-shadow border border-[#FBB03B]/10">
+                                                <div className="flex justify-between items-start mb-2">
+                                                    <span className="text-[#FBB03B] font-bold text-xs">● {item.time}</span>
+                                                    <div className="flex gap-1 flex-wrap justify-end">
+                                                        {item.tags?.map(tag => (
+                                                            <span key={tag} className="text-[9px] bg-[#FBB03B]/10 text-[#FBB03B] px-2 py-0.5 rounded-full font-bold">{tag}</span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                                <h3 className="text-lg font-bold mb-1">{item.title}</h3>
+                                                <p className="text-sm text-gray-400 mb-4 leading-relaxed">{item.desc}</p>
+                                                <button 
+                                                    onClick={() => window.open(`http://maps.google.com/?q=${item.lat},${item.lng}`)} 
+                                                    className="w-full bg-[#FFF9E1] text-[#5D4037] py-3 rounded-2xl font-bold flex justify-center items-center gap-2 border border-[#FBB03B]/30 active:scale-95 transition-transform">
+                                                    <Navigation size={16}/> 啟動導航
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="space-y-6 pt-4">
+                                <div className="bg-white p-6 rounded-[30px] card-shadow border border-[#FBB03B]/10">
+                                    <h3 className="font-bold flex items-center gap-2 mb-3 text-[#5D4037]"><Plane size={18}/> 航班資訊</h3>
+                                    <div className="text-sm space-y-1 text-gray-500">
+                                        <p>去程: BR102 (15:10 - 18:20)</p>
+                                        <p>回程: BR101 (19:20 - 20:45)</p>
+                                    </div>
+                                </div>
+                                <div className="bg-[#5D4037] p-6 rounded-[30px] text-[#FFD100] shadow-lg">
+                                    <h3 className="font-bold flex items-center gap-2 mb-3 text-white"><Info size={18}/> 預約代碼</h3>
+                                    <div className="text-sm space-y-2 opacity-90">
+                                        <p>JR Pass: [待填]</p>
+                                        <p>由布院之森: [待填]</p>
+                                        <p>糸島一日遊: KLK-ITOS-0421</p>
+                                    </div>
+                                </div>
+                                <div className="bg-white p-6 rounded-[30px] card-shadow border border-red-500/10">
+                                    <h3 className="font-bold flex items-center gap-2 mb-3 text-red-500"><AlertCircle size={18}/> 緊急聯絡</h3>
+                                    <div className="text-sm text-gray-400">
+                                        <p>日本警急：110 / 119</p>
+                                        <p>駐日代表處：+81-3-3280-7811</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[85%] bg-white/90 backdrop-blur-md h-20 rounded-[40px] shadow-2xl flex justify-around items-center border border-[#FBB03B]/20">
+                        <button onClick={() => setActiveTab('itinerary')} className={`flex flex-col items-center gap-1 transition-colors ${activeTab === 'itinerary' ? 'text-[#FBB03B]' : 'text-gray-300'}`}>
+                            <MapPin size={24} />
+                            <span className="text-[10px] font-bold uppercase tracking-tighter">行程</span>
+                        </button>
+                        <button onClick={() => setActiveTab('tools')} className={`flex flex-col items-center gap-1 transition-colors ${activeTab === 'tools' ? 'text-[#FBB03B]' : 'text-gray-300'}`}>
+                            <Briefcase size={24} />
+                            <span className="text-[10px] font-bold uppercase tracking-tighter">工具</span>
+                        </button>
+                    </nav>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
